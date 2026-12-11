@@ -4,7 +4,7 @@
 
 `baton-bill` is a connector for Bill.com built using the [Baton SDK](https://github.com/conductorone/baton-sdk). It communicates with the Bill.com API to sync data about which users have access to various entities and organizations.
 
-Check out [Baton](https://github.com/conductorone/baton) to learn more about the project in general.
+Check out [Baton](https://github.com/conductorone/baton-sdk) to learn more about the project in general.
 
 # Getting Started
 
@@ -20,14 +20,13 @@ baton resources
 ## docker
 
 ```
-docker run --rm -v $(pwd):/out -e BATON_BILL_USERNAME=username -e BATON_BILL_PASSWORD=password -e BATON_BILL_ORGANIZATION_IDS=organizationIds -e BATON_BILL_DEVELOPER_KEY=developerKey ghcr.io/conductorone/baton-bill:latest -f "/out/sync.c1z"
-docker run --rm -v $(pwd):/out ghcr.io/conductorone/baton:latest -f "/out/sync.c1z" resources
+docker run --rm -v $(pwd):/out -e BATON_BILL_USERNAME=username -e BATON_BILL_PASSWORD=password -e BATON_BILL_ORGANIZATION_IDS=organizationIds -e BATON_BILL_DEVELOPER_KEY=developerKey public.ecr.aws/conductorone/baton-bill:latest -f "/out/sync.c1z"
 ```
 
 ## source
 
 ```
-go install github.com/conductorone/baton/cmd/baton@main
+git clone --depth 1 https://github.com/ConductorOne/baton-sdk && (cd baton-sdk && go install ./cmd/baton)
 go install github.com/conductorone/baton-bill/cmd/baton-bill@main
 
 baton-bill --username <username> --password <password> --organizationIds <firstOrgId> <secondOrgId> --developerKey <developerKey>
